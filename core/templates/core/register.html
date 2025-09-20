@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+/* Page background with calm gradient */
+body {
+    background: linear-gradient(135deg, #c1d3fe, #dceefc);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* Glass container */
+.glass-container {
+    backdrop-filter: blur(18px);
+    background: rgba(255, 255, 255, 0.75); /* lighter for readability */
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 40px 30px;
+    max-width: 500px;
+    margin: 60px auto;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+    color: #1a1a1a; /* dark text */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect */
+.glass-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 50px rgba(0,0,0,0.2);
+}
+
+/* Header styling */
+.glass-container h2 {
+    font-size: 2rem;
+    margin-bottom: 25px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    color: #1a1a1a; /* dark header */
+}
+
+/* Form styling */
+form input[type="text"],
+form input[type="email"],
+form input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border-radius: 15px;
+    border: 1px solid #ccc;
+    background: #fff;
+    color: #1a1a1a; /* dark input text */
+    outline: none;
+    font-size: 1rem;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+form input::placeholder {
+    color: #666; /* dark placeholder */
+}
+
+form input:focus {
+    background: #f0f0f0;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Button styling */
+.btn-success {
+    width: 100%;
+    border-radius: 15px;
+    border: none;
+    font-weight: 600;
+    padding: 12px;
+    font-size: 1rem;
+    background: linear-gradient(135deg, #43e97b, #38f9d7);
+    color: #fff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-success:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+/* Links styling */
+a {
+    color: #1a1a1a; /* dark links */
+    text-decoration: underline;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #0d6efd; /* dark blue on hover */
+}
+</style>
+
+<div class="glass-container text-center">
+    <h2>Create Account</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success">Register</button>
+    </form>
+    <a href="{% url 'login' %}">Already have an account? Login</a>
+</div>
+{% endblock %}

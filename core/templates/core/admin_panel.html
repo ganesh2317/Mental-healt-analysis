@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+body {
+    background: #e8f0f7;
+    font-family: 'Helvetica Neue', sans-serif;
+}
+
+.admin-panel-card {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 25px;
+    padding: 40px 30px;
+    max-width: 800px;
+    margin: 50px auto;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #1b2b34;
+    text-align: center;
+}
+
+.admin-panel-card h2 {
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+.btn-custom {
+    border-radius: 25px;
+    font-weight: 600;
+    padding: 12px 30px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255,255,255,0.5);
+    margin: 10px;
+}
+
+.btn-primary.btn-custom {
+    background: rgba(0, 123, 255, 0.35);
+    color: #1b2b34;
+}
+
+.btn-primary.btn-custom:hover {
+    background: rgba(0, 123, 255, 0.6);
+    color: #fff;
+}
+
+.btn-secondary.btn-custom {
+    background: rgba(108, 117, 125, 0.35);
+    color: #1b2b34;
+}
+
+.btn-secondary.btn-custom:hover {
+    background: rgba(108, 117, 125, 0.6);
+    color: #fff;
+}
+
+.btn-info.btn-custom {
+    background: rgba(23, 162, 184, 0.35);
+    color: #1b2b34;
+}
+
+.btn-info.btn-custom:hover {
+    background: rgba(23, 162, 184, 0.6);
+    color: #fff;
+}
+</style>
+
+<div class="admin-panel-card">
+    <h2>Admin Panel</h2>
+    <a href="{% url 'add_counselor' %}" class="btn btn-primary btn-custom">Add Counselor</a>
+    <a href="{% url 'add_question' %}" class="btn btn-secondary btn-custom">Add Assessment Question</a>
+    <a href="{% url 'add_task' %}" class="btn btn-info btn-custom">Add Wellness Task</a>
+</div>
+{% endblock %}

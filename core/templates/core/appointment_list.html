@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+body {
+    background: #e8f0f7;
+    font-family: 'Helvetica Neue', sans-serif;
+}
+
+.appointment-card {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 25px;
+    padding: 40px 30px;
+    max-width: 800px;
+    margin: 50px auto;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #1b2b34;
+}
+
+.appointment-card h2 {
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.list-group-item {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    border-radius: 15px;
+    margin-bottom: 10px;
+    padding: 15px 20px;
+    color: #1b2b34;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.btn-custom {
+    border-radius: 25px;
+    font-weight: 600;
+    padding: 10px 30px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255,255,255,0.5);
+}
+
+.btn-success.btn-custom {
+    background: rgba(40, 167, 69, 0.35);
+    color: #1b2b34;
+}
+
+.btn-success.btn-custom:hover {
+    background: rgba(40, 167, 69, 0.6);
+    color: #fff;
+}
+
+.btn-primary.btn-custom {
+    background: rgba(0, 123, 255, 0.35);
+    color: #1b2b34;
+}
+
+.btn-primary.btn-custom:hover {
+    background: rgba(0, 123, 255, 0.6);
+    color: #fff;
+}
+</style>
+
+<div class="appointment-card text-center">
+    <h2>Your Appointments</h2>
+    <ul class="list-group mb-4">
+        {% for appt in appointments %}
+            <li class="list-group-item">
+                Counselor: {{ appt.counselor.name }} | Date: {{ appt.date }} | Status: {{ appt.status }}
+            </li>
+        {% empty %}
+            <li class="list-group-item">No appointments found.</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'book_appointment' %}" class="btn btn-success btn-custom m-2">Book New Appointment</a>
+    <a href="{% url 'chatbot' %}" class="btn btn-primary btn-custom m-2">Back to Chatbot</a>
+</div>
+{% endblock %}

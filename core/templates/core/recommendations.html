@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+/* Page background */
+body {
+    background: linear-gradient(135deg, #c1d3fe, #dceefc);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #1a1a1a; /* dark text by default */
+}
+
+/* Glass container for the whole content */
+.glass-wrapper {
+    backdrop-filter: blur(18px);
+    background: rgba(255, 255, 255, 0.75); /* lighter for readability */
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 30px;
+    margin: 40px auto;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+    color: #1a1a1a; /* dark text */
+}
+
+/* Glass cards */
+.glass-card {
+    backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.85); /* lighter card background */
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: #1a1a1a; /* dark card text */
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+}
+
+/* Card header styling */
+.glass-card h5 {
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #1a1a1a; /* dark header */
+}
+
+/* Lists inside cards */
+.glass-card ul li {
+    color: #1a1a1a; /* dark list text */
+}
+
+/* Buttons */
+.btn-primary, .btn-secondary, .btn-outline-primary {
+    border-radius: 15px;
+    font-weight: 600;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #43e97b, #38f9d7);
+    border: none;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.6);
+    color: #1a1a1a; /* dark text for secondary buttons */
+    border: none;
+}
+
+.btn-secondary:hover {
+    background: rgba(230, 230, 230, 0.8);
+    transform: scale(1.03);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.btn-outline-primary {
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    color: #1a1a1a;
+}
+
+.btn-outline-primary:hover {
+    background: rgba(0,0,0,0.05);
+    transform: scale(1.03);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* Headings */
+h2, p {
+    text-align: center;
+    color: #1a1a1a; /* dark text */
+    text-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+/* Responsive spacing */
+@media (max-width: 768px) {
+    .glass-wrapper {
+        padding: 20px;
+        margin: 20px;
+    }
+}
+</style>
+
+<div class="glass-wrapper">
+    <h2>Mental Health Recommendations</h2>
+    <p>Based on your assessment, here are some helpful resources to support your mental well-being.</p>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="glass-card">
+                <h5>Relaxation Techniques</h5>
+                <ul>
+                    <li>Deep breathing exercises</li>
+                    <li>Progressive muscle relaxation</li>
+                    <li>Mindfulness meditation</li>
+                    <li>Guided imagery</li>
+                </ul>
+                <a href="https://www.youtube.com/watch?v=sfSDQRdIvTc&pp=ygUwcmVsYXhhdGlvbiB0ZWNobmlxdWVzIGZvciBhbnhpZXR5IGd1aWRlIHBsYXlsaXN00gcJCckJAYcqIYzv" class="btn btn-primary">View Relaxation Tips</a>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="glass-card">
+                <h5>Meditation Videos</h5>
+                <p>Short guided meditation sessions for stress relief and mental clarity.</p>
+                <a href="https://www.youtube.com/playlist?list=PLZoDGrriQgsJXYpmRL_MD7bIq20NmLCCs" class="btn btn-primary">Watch Meditation Videos</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="glass-card">
+                <h5>Mental Exercises</h5>
+                <ul>
+                    <li>Positive affirmations</li>
+                    <li>Gratitude journaling</li>
+                    <li>Cognitive reframing</li>
+                    <li>Goal setting exercises</li>
+                </ul>
+                <a href="https://www.youtube.com/watch?v=rGURu4OwawE&list=PLFf7T0374CmAn9xRDFvUpcrwC1OZmMpHR" class="btn btn-primary">Try Mental Exercises</a>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="glass-card">
+                <h5>Additional Resources</h5>
+                <p>More resources to support your mental health journey.</p>
+                <a href="{% url 'chatbot' %}" class="btn btn-secondary">Talk to AI Assistant</a>
+                <a href="{% url 'wellness_activity' %}" class="btn btn-secondary">Daily Wellness Tasks</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{% url 'chatbot' %}" class="btn btn-outline-primary">Back to Chatbot</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+body {
+    background: #e8f0f7;
+    font-family: 'Helvetica Neue', sans-serif;
+}
+
+.login-card {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 25px;
+    padding: 40px 30px;
+    max-width: 450px;
+    margin: 80px auto;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #1b2b34;
+    text-align: center;
+}
+
+.login-card h2 {
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+.btn-custom {
+    border-radius: 25px;
+    font-weight: 600;
+    padding: 12px 30px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255,255,255,0.5);
+    margin-top: 15px;
+    width: 100%;
+}
+
+.btn-primary.btn-custom {
+    background: rgba(0, 123, 255, 0.35);
+    color: #1b2b34;
+}
+
+.btn-primary.btn-custom:hover {
+    background: rgba(0, 123, 255, 0.6);
+    color: #fff;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #1b2b34;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.back-link:hover {
+    color: #007bff;
+    text-decoration: underline;
+}
+</style>
+
+<div class="login-card">
+    <h2>Admin Login</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary btn-custom">Login</button>
+    </form>
+    <a href="{% url 'chatbot' %}" class="back-link">Back to Chatbot</a>
+</div>
+{% endblock %}

@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+/* Page background */
+body {
+    background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+/* Glass container */
+.glass-wrapper {
+    backdrop-filter: blur(20px) saturate(180%);
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 35px;
+    margin: 40px auto;
+    max-width: 950px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+    color: #fff;
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Card styling */
+.glass-wrapper .card {
+    backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    color: #000;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Ripple shine animation */
+.glass-wrapper .card::after {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: -100%;
+    width: 300%;
+    height: 300%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.25), transparent);
+    transform: rotate(25deg);
+    transition: 0.5s;
+    opacity: 0;
+}
+
+.glass-wrapper .card:hover {
+    transform: scale(1.04);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+}
+
+.glass-wrapper .card:hover::after {
+    top: -50%;
+    left: -50%;
+    opacity: 1;
+}
+
+/* Buttons */
+.glass-wrapper .btn {
+    border-radius: 25px;
+    font-weight: 600;
+    padding: 12px;
+    border: none;
+    background: linear-gradient(135deg, #6EE7B7, #3B82F6);
+    color: #fff;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(59,130,246,0.4);
+}
+
+.glass-wrapper .btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(59,130,246,0.6);
+}
+
+/* Alerts */
+.alert {
+    backdrop-filter: blur(12px);
+    background: rgba(255,255,255,0.25);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #000;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    text-align: center;
+    animation: popIn 0.6s ease;
+}
+
+/* Headings */
+h2 {
+    text-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(90deg, #3B82F6, #06B6D4, #6EE7B7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes popIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .glass-wrapper {
+        padding: 20px;
+        margin: 20px;
+    }
+}
+</style>
+
+<div class="glass-wrapper">
+    <h2 class="text-center mb-4">✨ Book Appointment</h2>
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% elif slots %}
+        <p class="text-center mb-3">Select an available slot:</p>
+        <div class="row">
+            {% for slot in slots %}
+                <div class="col-md-6 mb-3">
+                    <div class="card p-3">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ slot.counselor.name }}</h5>
+                            <p class="card-text">
+                                <strong>📍 Location:</strong> {{ slot.counselor.location }}<br>
+                                <strong>🏥 Hospital:</strong> {{ slot.counselor.hospital }}<br>
+                                <strong>⏰ Date & Time:</strong> {{ slot.slot_time|date:"M d, Y" }} at {{ slot.slot_time|time:"H:i" }}
+                            </p>
+                            <form method="post">
+                                {% csrf_token %}
+                                <input type="hidden" name="slot_id" value="{{ slot.id }}">
+                                <button type="submit" class="btn w-100">Book This Slot</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-warning">⚠ No available slots at this time.</div>
+    {% endif %}
+    <div class="text-center mt-4">
+        <a href="{% url 'chatbot' %}" class="btn">⬅ Back to Chatbot</a>
+    </div>
+</div>
+{% endblock %}

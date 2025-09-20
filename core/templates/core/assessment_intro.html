@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+body {
+    background: #e8f0f7;
+    font-family: 'Helvetica Neue', sans-serif;
+}
+
+.instruction-card {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 25px;
+    padding: 40px 30px;
+    max-width: 700px;
+    margin: 80px auto;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #1b2b34;
+}
+
+.instruction-card h2 {
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.instruction-card .alert {
+    background: rgba(255, 255, 255, 0.2);
+    color: #1b2b34;
+    border-radius: 20px;
+    padding: 25px;
+    border: none;
+    font-size: 1.05rem;
+    margin-bottom: 30px;
+}
+
+.instruction-card button.btn-lg {
+    border-radius: 25px;
+    font-weight: 600;
+    padding: 10px 35px;
+    transition: all 0.3s ease;
+    background: rgba(0, 123, 255, 0.35);
+    color: #1b2b34;
+    border: 1px solid rgba(255,255,255,0.5);
+}
+
+.instruction-card button.btn-lg:hover {
+    background: rgba(0, 123, 255, 0.6);
+    color: #fff;
+}
+</style>
+
+<div class="instruction-card text-center">
+    <h2>Mental Health Assessment</h2>
+    <div class="alert">
+        <strong>PHQ-9 &amp; GAD-7 Instructions</strong><br><br>
+        Over the last 2 weeks, how often have you been bothered by the following problems?<br><br>
+        <strong>Answers scored:</strong><br>
+        0 = Not at all<br>
+        1 = Several days<br>
+        2 = More than half the days<br>
+        3 = Nearly every day
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary btn-lg">Start Assessment</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+body {
+    background: #f0f4f8;
+    font-family: 'Helvetica Neue', sans-serif;
+}
+
+.liquid-card {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 25px;
+    padding: 40px 30px;
+    max-width: 550px;
+    margin: 60px auto;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #1b2b34;
+}
+
+.liquid-card h2 {
+    margin-bottom: 30px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.form-control, .form-select {
+    border-radius: 15px;
+    padding: 10px;
+    background: rgba(255,255,255,0.6);
+    border: 1px solid rgba(255,255,255,0.5);
+    backdrop-filter: blur(5px);
+}
+
+button.btn-custom {
+    border-radius: 25px;
+    font-weight: 600;
+    padding: 12px 25px;
+    width: 100%;
+    background: rgba(0, 123, 255, 0.35);
+    border: 1px solid rgba(255,255,255,0.5);
+    color: #1b2b34;
+    transition: all 0.3s ease;
+}
+
+button.btn-custom:hover {
+    background: rgba(0, 123, 255, 0.6);
+    color: #fff;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #1b2b34;
+    text-decoration: none;
+    font-weight: 500;
+    text-align: center;
+    width: 100%;
+}
+
+.back-link:hover {
+    color: #007bff;
+    text-decoration: underline;
+}
+</style>
+
+<div class="liquid-card">
+    <h2>Add Wellness Task</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label>Task</label>
+            <input type="text" name="task" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label>Assign To</label>
+            <select name="assigned_to" class="form-select" required>
+                {% for user in users %}
+                    <option value="{{ user.id }}">{{ user.username }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label>Date</label>
+            <input type="date" name="date" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-custom">Add Task</button>
+    </form>
+    <a href="{% url 'admin_panel' %}" class="back-link">Back to Admin Panel</a>
+</div>
+{% endblock %}

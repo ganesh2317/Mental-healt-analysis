@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+/* Page background */
+body {
+    background: linear-gradient(135deg, #c1d3fe, #dceefc);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #1a1a1a; /* default dark text */
+}
+
+/* Glass container */
+.glass-wrapper {
+    backdrop-filter: blur(18px);
+    background: rgba(255, 255, 255, 0.75); /* lighter for readability */
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 30px;
+    margin: 40px auto;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+    color: #1a1a1a;
+}
+
+/* Glass chat card */
+.glass-card {
+    backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.85); /* lighter card background */
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: #1a1a1a;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+}
+
+/* Chat messages */
+.chat-messages {
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.85); /* lighter for readability */
+    border-radius: 15px;
+    padding: 15px;
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+    color: #1a1a1a;
+}
+
+.message {
+    padding: 8px 12px;
+    border-radius: 15px;
+    margin-bottom: 10px;
+    max-width: 75%;
+    word-wrap: break-word;
+    color: #1a1a1a;
+}
+
+.message.text-end {
+    background: linear-gradient(135deg, #43e97b, #38f9d7);
+    color: #1a1a1a; /* dark text for readability on gradient */
+    margin-left: auto;
+    text-align: right;
+}
+
+.message.text-start {
+    background: rgba(255,255,255,0.85);
+    color: #1a1a1a;
+    margin-right: auto;
+    text-align: left;
+}
+
+/* Input & button */
+#chat-form .form-control {
+    border-radius: 20px 0 0 20px;
+    border: none;
+    padding: 10px 15px;
+    color: #1a1a1a;
+    background: rgba(255,255,255,0.85);
+}
+
+#chat-form .form-control::placeholder {
+    color: #555;
+}
+
+#chat-form .btn {
+    border-radius: 0 20px 20px 0;
+    background: linear-gradient(135deg, #43e97b, #38f9d7);
+    border: none;
+    color: #1a1a1a;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#chat-form .btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+/* Buttons */
+.btn-primary, .btn-secondary {
+    border-radius: 15px;
+    font-weight: 600;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: #1a1a1a; /* dark button text */
+}
+
+.btn-primary:hover, .btn-secondary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+/* Headings */
+h2, h4, p {
+    text-align: center;
+    color: #1a1a1a; /* dark headings */
+}
+
+/* Responsive spacing */
+@media (max-width: 768px) {
+    .glass-wrapper {
+        padding: 20px;
+        margin: 20px;
+    }
+}
+</style>
+
+<div class="glass-wrapper">
+    <h2>Peer Support Chat</h2>
+
+    {% if waiting %}
+        <div class="glass-card text-center">
+            <h4>Waiting for a peer...</h4>
+            <p>We're looking for another user to connect with you. Please wait or try again later.</p>
+            <a href="{% url 'chatbot' %}" class="btn btn-primary">Back to Chatbot</a>
+        </div>
+    {% else %}
+        <div class="glass-card">
+            <h5 class="text-center">Chatting with {{ peer.username }}</h5>
+            <div id="chat-messages" class="chat-messages">
+                {% for message in messages %}
+                    <div class="message {% if message.sender == user %}text-end{% else %}text-start{% endif %}">
+                        <strong>{{ message.sender.username }}:</strong> {{ message.message }}
+                        <small class="text-muted d-block">{{ message.timestamp|date:"H:i" }}</small>
+                    </div>
+                {% empty %}
+                    <p class="text-center text-muted">No messages yet. Start the conversation!</p>
+                {% endfor %}
+            </div>
+            <form method="post" id="chat-form">
+                {% csrf_token %}
+                <div class="input-group">
+                    <input type="text" name="message" class="form-control" placeholder="Type your message..." required>
+                    <button type="submit" class="btn">Send</button>
+                </div>
+            </form>
+        </div>
+        <div class="text-center mt-3">
+            <a href="{% url 'chatbot' %}" class="btn btn-secondary">Back to Chatbot</a>
+        </div>
+    {% endif %}
+</div>
+
+<script>
+    // Auto-scroll chat
+    document.addEventListener('DOMContentLoaded', function() {
+        const chatMessages = document.getElementById('chat-messages');
+        if(chatMessages) {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+    });
+</script>
+{% endblock %}

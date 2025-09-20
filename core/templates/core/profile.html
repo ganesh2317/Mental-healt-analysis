@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+/* Background gradient for the page */
+body {
+    background: linear-gradient(135deg, #c1d3fe, #dceefc);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #1a1a1a; /* dark default text */
+}
+
+/* Glass container for profile */
+.glass-wrapper {
+    backdrop-filter: blur(18px);
+    background: rgba(255, 255, 255, 0.75); /* lighter for readability */
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 30px;
+    margin: 40px auto;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+    color: #1a1a1a; /* dark text */
+}
+
+/* Glass card for tasks and buttons */
+.glass-card {
+    backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.85); /* lighter card background */
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: #1a1a1a; /* dark text */
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+}
+
+/* Buttons */
+.btn-info, .btn-outline-primary {
+    border-radius: 15px;
+    font-weight: 600;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-info {
+    background: linear-gradient(135deg, #43e97b, #38f9d7);
+    border: none;
+    color: #1a1a1a; /* dark button text for contrast */
+}
+
+.btn-info:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.btn-outline-primary {
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    color: #1a1a1a; /* dark outline text */
+}
+
+.btn-outline-primary:hover {
+    background: rgba(0,0,0,0.05);
+    transform: scale(1.03);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* List group styling */
+.list-group-item {
+    backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 15px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #1a1a1a; /* dark list text */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.list-group-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Headings */
+h2, h4, p {
+    text-align: center;
+    color: #1a1a1a; /* dark headings */
+    text-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+/* Responsive spacing */
+@media (max-width: 768px) {
+    .glass-wrapper {
+        padding: 20px;
+        margin: 20px;
+    }
+}
+</style>
+
+<div class="glass-wrapper">
+    <h2>Profile - {{ user.username }}</h2>
+    <p>Last Updated: {{ today }}</p>
+
+    <div class="glass-card text-center mb-4">
+        <a href="{% url 'wellness_activity' %}" class="btn btn-info">Track Wellness Activity</a>
+    </div>
+
+    <h4>Your Wellness Tasks</h4>
+    <ul class="list-group">
+        {% for task in tasks %}
+            <li class="list-group-item">
+                {{ task.task }} | Date: {{ task.date }} | 
+                {% if task.completed %}<span class="text-success">Completed</span>{% else %}<span class="text-warning">Incomplete</span>{% endif %}
+            </li>
+        {% empty %}
+            <li class="list-group-item">No tasks assigned.</li>
+        {% endfor %}
+    </ul>
+
+    <div class="text-center mt-4">
+        <a href="{% url 'chatbot' %}" class="btn btn-outline-primary">Back to Chatbot</a>
+    </div>
+</div>
+{% endblock %}

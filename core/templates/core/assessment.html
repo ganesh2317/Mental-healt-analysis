@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+/* Page background */
+body {
+    background: #f0f4f8;
+    font-family: 'Helvetica Neue', sans-serif;
+}
+
+/* Container card */
+.assessment-card {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    max-width: 800px;
+    margin: auto;
+}
+
+/* Headings */
+.assessment-card h2, .assessment-card h4 {
+    color: #1b2b34;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Labels */
+.assessment-card label {
+    font-weight: 500;
+    color: #1b2b34;
+}
+
+/* Select dropdown */
+.assessment-card select.form-select {
+    background: rgba(255, 255, 255, 0.35);
+    border: none;
+    border-radius: 12px;
+    padding: 10px;
+    width: 100%;
+    margin-top: 5px;
+    box-shadow: inset 0 4px 8px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+.assessment-card select.form-select:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.3);
+}
+
+/* Submit button */
+.assessment-card button.btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 12px;
+    border: none;
+    background: rgba(0, 123, 255, 0.7);
+    color: white;
+    transition: all 0.3s ease;
+}
+.assessment-card button.btn:hover {
+    background: rgba(0, 123, 255, 0.85);
+}
+
+/* Form group spacing */
+.mb-3 {
+    margin-bottom: 15px;
+}
+</style>
+
+<div class="assessment-card mt-5">
+    <h2>PHQ-9 & GAD-7 Assessment</h2>
+    <form method="post">
+        {% csrf_token %}
+        
+        <h4>PHQ-9 Questions</h4>
+        {% for q in phq9 %}
+            <div class="mb-3">
+                <label>{{ q.text }}</label>
+                <select name="phq9_{{ q.id }}" class="form-select">
+                    <option value="0">0 - Not at all</option>
+                    <option value="1">1 - Several days</option>
+                    <option value="2">2 - More than half the days</option>
+                    <option value="3">3 - Nearly every day</option>
+                </select>
+            </div>
+        {% endfor %}
+
+        <h4>GAD-7 Questions</h4>
+        {% for q in gad7 %}
+            <div class="mb-3">
+                <label>{{ q.text }}</label>
+                <select name="gad7_{{ q.id }}" class="form-select">
+                    <option value="0">0 - Not at all</option>
+                    <option value="1">1 - Several days</option>
+                    <option value="2">2 - More than half the days</option>
+                    <option value="3">3 - Nearly every day</option>
+                </select>
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn">Submit</button>
+    </form>
+</div>
+{% endblock %}
